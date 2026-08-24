@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         try {
-          const roleRef  = ref(db, `users/${fbUser.uid}/role`);
+          const roleRef  = ref(db!, `users/${fbUser.uid}/role`);
           const roleSnap = await get(roleRef);
           const role: UserRole = (roleSnap.val() as UserRole) ?? "supervisor";
 
@@ -133,7 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (auth && db && isFirebaseConfigured) {
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await set(ref(db, `users/${cred.user.uid}`), {
+        await set(ref(db!, `users/${cred.user.uid}`), {
           email,
           role,
           createdAt: new Date().toISOString(),
