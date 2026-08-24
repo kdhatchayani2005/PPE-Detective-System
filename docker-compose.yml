@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ppe-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=PPE Shield API
+      - APP_VERSION=1.0.0
+      - DEBUG=false
+      - ALLOWED_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+      - YOLO_WEIGHTS_PATH=/app/ml/weights/ppe_yolov8n.pt
+      - YOLO_CONF_THRESHOLD=0.40
+      - YOLO_IOU_THRESHOLD=0.45
+      - YOLO_IMG_SIZE=640
+      - RETURN_ANNOTATED_IMAGE=true
+    volumes:
+      - ./ml/weights:/app/ml/weights:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ppe-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+    depends_on:
+      backend:
+        condition: service_healthy

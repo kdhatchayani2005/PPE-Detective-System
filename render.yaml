@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ppe-shield-backend
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: starter # 1 GB RAM / 1 CPU (or free/starter tier)
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: PPE Shield API
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: DEBUG
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        value: '["*"]'
+      - key: YOLO_WEIGHTS_PATH
+        value: ../ml/weights/ppe_yolov8n.pt
+      - key: RETURN_ANNOTATED_IMAGE
+        value: "true"

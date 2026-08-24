@@ -1,0 +1,19 @@
+# PPE Shield — YOLOv8 Dataset Configuration
+# Used by train.py for fine-tuning on PPE data.
+# Download dataset first: python download_dataset.py
+
+path: ./data          # root directory (relative to train.py)
+train: images/train   # training images
+val:   images/val     # validation images
+test:  images/test    # optional test split
+
+nc: 6                 # number of classes
+
+# Class names — must match backend/app/services/yolo_service.py CLASS_MAP exactly
+names:
+  0: helmet
+  1: gloves
+  2: boots
+  3: jacket
+  4: goggles
+  5: person
